@@ -429,6 +429,90 @@ nav.bottom .active{background:linear-gradient(180deg,rgba(217,169,63,.24),rgba(2
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ===== kashkha v4: living gold ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:
+    repeating-linear-gradient(45deg,rgba(217,169,63,.028) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(-45deg,rgba(217,169,63,.028) 0 1px,transparent 1px 26px)}
+.hero{animation:hero-in .8s cubic-bezier(.2,.8,.25,1) both}
+@keyframes hero-in{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.hero::before{content:"";position:absolute;z-index:4;top:-40%;bottom:-40%;width:34%;inset-inline-start:-45%;
+  background:linear-gradient(100deg,transparent,rgba(255,233,176,.14),transparent);
+  transform:skewX(-16deg);animation:hero-sweep 5.5s ease-in-out 1.2s infinite;pointer-events:none}
+@keyframes hero-sweep{0%,55%{inset-inline-start:-45%}85%,100%{inset-inline-start:120%}}
+.hero h1{background-size:100% 220%;animation:foil 5s ease-in-out infinite alternate}
+@keyframes foil{from{background-position:50% 0%}to{background-position:50% 100%}}
+.hero .chip.live i{background:var(--green)}
+.hero .chip.live.away i{background:var(--gold2);animation:none}
+.hero-cta .go{position:relative;overflow:hidden}
+.hero-cta .go::after{content:"";position:absolute;top:0;bottom:0;width:42%;inset-inline-start:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:skewX(-18deg);animation:hero-sweep 3.8s ease-in-out infinite}
+
+/* real-numbers strip */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{position:relative;overflow:hidden;text-align:center;border-radius:19px;padding:16px 8px 13px;
+  border:1px solid rgba(217,169,63,.32);
+  background:linear-gradient(180deg,rgba(217,169,63,.12),transparent 65%),rgba(13,21,46,.88)}
+.stat::before{content:"";position:absolute;inset-inline:22%;top:0;height:2px;border-radius:99px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.stat b{display:block;font-family:"El Messiri",serif;font-size:27px;line-height:1.25;color:var(--gold3)}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+@media(max-width:420px){.stat b{font-size:22px}.stat span{font-size:11px}}
+
+/* toolbar: sort + available-only */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:12px}
+.toolbar label{font-size:13px;color:var(--muted);font-weight:600}
+.toolbar select{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;
+  background:rgba(13,21,46,.9);border:1px solid rgba(217,169,63,.35);border-radius:999px;
+  padding:9px 16px;min-height:42px;outline:none}
+.toolbar select:focus{border-color:var(--gold2)}
+.avail-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+  background:rgba(13,21,46,.85);color:var(--muted);border-radius:999px;padding:9px 16px;
+  font-weight:600;font-size:13.5px;min-height:42px;transition:color .16s,background .16s,border-color .16s}
+.avail-toggle i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none;transition:background .16s}
+.avail-toggle[aria-pressed="true"]{color:#5fe6ba;border-color:rgba(47,191,143,.55);background:rgba(47,191,143,.12)}
+.avail-toggle[aria-pressed="true"] i{background:var(--green);animation:pulse 1.8s infinite}
+.search .clear{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);
+  color:var(--muted);font-size:14px;display:grid;place-items:center}
+.search .clear:hover{color:var(--ink)}
+
+/* featured ribbons + card sheen */
+.ribbon{position:absolute;z-index:2;top:10px;inset-inline-end:10px;font-size:11.5px;font-weight:700;
+  color:var(--gold-ink);border-radius:999px;padding:4px 12px;
+  background:linear-gradient(135deg,var(--gold3),var(--gold2) 55%,#c98f27);
+  box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.tile::before{content:"";position:absolute;z-index:1;top:-30%;bottom:-30%;width:36%;inset-inline-start:-55%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);
+  transform:skewX(-16deg);transition:inset-inline-start .6s ease;pointer-events:none}
+.card:hover .tile::before{inset-inline-start:125%}
+.plate{outline:1px solid rgba(217,169,63,.35);outline-offset:3px}
+.price{background:rgba(217,169,63,.1);border:1px solid rgba(217,169,63,.28);
+  border-radius:12px;padding:3px 12px}
+.sheet .price{display:inline-block;padding:5px 16px}
+
+/* faq + royal footer */
+.faq{display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:17px;background:rgba(13,21,46,.85);overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15px;
+  display:flex;align-items:center;gap:10px;min-height:54px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"✦";color:var(--gold);flex:none}
+.faq summary::after{content:"＋";margin-inline-start:auto;color:var(--gold2);font-weight:700;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open]{border-color:rgba(217,169,63,.45)}
+.faq p{margin:0;padding:0 18px 17px;color:var(--muted);font-size:14px;line-height:2}
+.faq a{color:var(--gold2);font-weight:600;text-decoration:none}
+.seal{text-align:center;padding:30px 10px 8px}
+.seal .ring{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
+  font-family:"El Messiri",serif;font-size:30px;font-weight:700;color:var(--gold3);
+  border:1.5px solid rgba(217,169,63,.65);outline:1px solid rgba(217,169,63,.3);outline-offset:5px;
+  background:radial-gradient(circle at 35% 28%,rgba(242,200,96,.3),rgba(13,21,46,.9) 70%);
+  box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.seal p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.seal b{color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -448,7 +532,7 @@ nav.bottom .active{background:linear-gradient(180deg,rgba(217,169,63,.24),rgba(2
         <div class="ornament" aria-hidden="true"><i></i></div>
         <div class="chips">
           <span class="chip"><i></i>الدفع والتسليم داخل البوت</span>
-          <span class="chip">5–6 مساءً · 9:30م–12:30ص</span>
+          <span class="chip live" id="liveChip"><i></i><span id="liveText">الدعم: 5–6 مساءً · 9:30م–12:30ص</span></span>
           <span class="chip">دفع متعدد الطرق</span>
         </div>
         <div class="hero-cta">
@@ -456,6 +540,12 @@ nav.bottom .active{background:linear-gradient(180deg,rgba(217,169,63,.24),rgba(2
           <a class="sup" href="https://t.me/MTGRRIZ1BOT" target="_blank" rel="noopener">افتح البوت</a>
         </div>
       </div>
+    </div>
+
+    <div class="stats" aria-label="أرقام المتجر">
+      <div class="stat"><b id="statAvail">—</b><span>منتج متوفر الآن</span></div>
+      <div class="stat"><b>6</b><span>طرق دفع</span></div>
+      <div class="stat"><b>فوري</b><span>التسليم داخل البوت</span></div>
     </div>
 
     <div class="marquee" dir="ltr" aria-hidden="true"><div class="marquee-track">
@@ -466,9 +556,20 @@ nav.bottom .active{background:linear-gradient(180deg,rgba(217,169,63,.24),rgba(2
     <div class="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="ابحث عن منتج… ChatGPT، Gemini، Spotify" aria-label="ابحث عن منتج">
+      <button type="button" class="clear" id="searchClear" aria-label="مسح البحث" hidden>✕</button>
     </div>
 
     <div class="cats" id="cats" role="group" aria-label="التصنيفات"></div>
+
+    <div class="toolbar">
+      <button type="button" class="avail-toggle" id="availToggle" aria-pressed="false"><i></i>المتوفر فقط</button>
+      <label for="sortSel">ترتيب:</label>
+      <select id="sortSel" aria-label="ترتيب المنتجات">
+        <option value="featured">المتوفر أولاً</option>
+        <option value="cheap">الأرخص أولاً</option>
+        <option value="pricey">الأغلى أولاً</option>
+      </select>
+    </div>
 
     <div class="sec-head" id="productsHead"><h2 id="secTitle">كل المنتجات</h2><span id="secCount"></span></div>
     <div class="grid" id="grid"></div>
@@ -484,6 +585,31 @@ nav.bottom .active{background:linear-gradient(180deg,rgba(217,169,63,.24),rgba(2
     <div class="pay-chips">
       <span>⭐ نجوم تيليجرام</span><span>STC Pay</span><span>تحويل بنكي</span>
       <span dir="ltr">USDT</span><span dir="ltr">TON</span><span dir="ltr">LTC</span>
+    </div>
+
+    <div class="sec-head"><h2>أسئلة تتكرر</h2></div>
+    <div class="faq">
+      <details>
+        <summary>كيف أستلم اشتراكي بعد الدفع؟</summary>
+        <p>تختار المنتج هنا وتضغط «إتمام الطلب»، فيُفتح بوت متجر ريز بطلبك جاهزاً. تدفع هناك، ويصلك التسليم داخل محادثة البوت فور تأكيد الدفع — دون أي تحويل للدعم.</p>
+      </details>
+      <details>
+        <summary>ما طرق الدفع المتاحة؟</summary>
+        <p>نجوم تيليجرام، وUSDT وTON وLTC بتحقق تلقائي، وSTC Pay أو تحويل بنكي برفع الإيصال داخل البوت. كلها تختارها من السلة قبل إتمام الطلب.</p>
+      </details>
+      <details>
+        <summary>المنتج اللي أبيه نفد، وش أسوي؟</summary>
+        <p>فعّل زر «المتوفر فقط» فوق المنتجات عشان تشوف الجاهز للشراء الآن، أو مرّ على البوت <a href="https://t.me/MTGRRIZ1BOT" target="_blank" rel="noopener" dir="ltr">@MTGRRIZ1BOT</a> وفعّل تنبيه التوفر ليصلك خبر أول ما يرجع.</p>
+      </details>
+      <details>
+        <summary>متى يرد الدعم؟</summary>
+        <p>الدعم البشري متواجد يومياً من 5 إلى 6 مساءً، ومن 9:30 مساءً إلى 12:30 بعد منتصف الليل بتوقيت السعودية. أما الطلب والدفع والتسليم داخل البوت فتعمل في أي وقت.</p>
+      </details>
+    </div>
+
+    <div class="seal" aria-hidden="true">
+      <div class="ring">R</div>
+      <p><b>متجر ريز · MTGR RIZ</b><br>اشتراكات رقمية فاخرة، تُسلّم داخل البوت</p>
     </div>
 
     <p class="note">كل شيء يخلص هنا وفي البوت: تختار وتدفع وتستلم دون تحويل للدعم.<br>
@@ -551,12 +677,9 @@ var PRODUCTS=[
 {id:7,name:"ChatGPT Plus — عرض 18 يوم",cat:"عروض خاصة",sar:11.25,usd:3,available:false}];
 var CATS=["الكل","ذكاء اصطناعي","مشاهدة وموسيقى","عروض خاصة"];
 var cart={},activeCat="الكل",query="",view="store",sheetId=null,payMethod="stars";
+var onlyAvail=false,sortMode="featured";
+var RIBBONS={9:"الأقوى 👑",10:"قيمة ممتازة",6:"عرض خاص 🔥",17:"الأرخص"};
 var BOT="MTGRRIZ1BOT",STARS_PER_SAR=20.5;
-/* Pre-generated Telegram Stars invoice links (payload mini:<id>, qty 1).
-   Regenerate if a SAR price or STARS_PER_SAR changes; the bot rejects a
-   mismatched amount at pre-checkout. */
-var STARS_INVOICES={"2": "https://t.me/$UQq_Jc45iFHdAgAAzfim5ZKpx4U", "3": "https://t.me/$F-_bRs45iFHeAgAA9ddsbujOubk", "4": "https://t.me/$fdjvg845iFHfAgAAnBmialkvUzQ", "5": "https://t.me/$rq7xdc45iFHgAgAAiW7fwXtcaY0", "6": "https://t.me/$3DFIFM45iFHhAgAAEyzC1PnjEB8", "7": "https://t.me/$6yKnG845iFHiAgAAisqVh9M2GEI", "8": "https://t.me/$qjb0t845iFHjAgAAgIRp--uFcrw", "9": "https://t.me/$hw4zAc45iFHkAgAA_Mx1VkZrICU", "10": "https://t.me/$S9YFwc45iFHlAgAAY7bDBuFCt4o", "13": "https://t.me/$2hgHj845iFHmAgAAlj2DPUG31b8", "14": "https://t.me/$l8f5oc45iFHnAgAAkxfwNnqMzu0", "15": "https://t.me/$iEoFJs45iFHoAgAA-yh5RVFuDPg", "16": "https://t.me/$7GcIEM45iFHpAgAATsT6oReMHR4", "17": "https://t.me/$ZQXfhM45iFHqAgAAKlwugNXMo24"};
-function starsInvoiceLink(){var k=Object.keys(cart);if(payMethod!=="stars"||k.length!==1||cart[k[0]]!==1)return null;return STARS_INVOICES[k[0]]||null}
 var $=function(id){return document.getElementById(id)};
 function usd(v){return "$"+(Math.round(v*100)/100).toString().replace(/\.0+$/,"").replace(/(\.\d)0$/,"$1")}
 function sar(v){return (Math.round(v*100)/100).toString().replace(/\.0+$/,"")+" ر.س"}
@@ -581,7 +704,7 @@ function syncTelegram(){
   try{
     var n=cartCount();
     if(n>0){TG.MainButton.setText(view==="cart"
-      ?(starsInvoiceLink()?"ادفع بالنجوم هنا ⭐ · ":"إتمام الطلب في البوت · ")+sar(cartTotalSar())
+      ?"إتمام الطلب في البوت · "+sar(cartTotalSar())
       :"السلة ("+n+") · "+sar(cartTotalSar()));TG.MainButton.show()}
     else TG.MainButton.hide();
     if(view==="cart"||sheetId!=null)TG.BackButton.show();else TG.BackButton.hide();
@@ -636,8 +759,15 @@ function renderGrid(){
   var anim=!gridAnimated;gridAnimated=true;
   var q=query.trim().toLowerCase();
   var list=PRODUCTS.filter(function(p){
-      return (activeCat==="الكل"||p.cat===activeCat)&&(!q||p.name.toLowerCase().indexOf(q)>-1);
-    }).sort(function(a,b){return (b.available?1:0)-(a.available?1:0)});
+      return (activeCat==="الكل"||p.cat===activeCat)&&(!onlyAvail||p.available)
+        &&(!q||p.name.toLowerCase().indexOf(q)>-1);
+    }).sort(function(a,b){
+      if(sortMode==="cheap"||sortMode==="pricey"){
+        var pa=a.sar==null?Infinity:a.sar,pb=b.sar==null?Infinity:b.sar;
+        return sortMode==="cheap"?pa-pb:pb-pa;
+      }
+      return (b.available?1:0)-(a.available?1:0);
+    });
   $("secTitle").textContent=activeCat==="الكل"?"كل المنتجات":activeCat;
   $("secCount").textContent=list.length+" منتج";
   if(!list.length){
@@ -651,6 +781,7 @@ function renderGrid(){
     var price=p.sar==null?"—":sar(p.sar)+' <span>· '+usd(p.usd)+"</span>";
     return '<article class="card'+(p.available?"":" out")+'" style="--accent:'+b.accent+';'+(anim?"animation-delay:"+Math.min(idx*55,440)+"ms":"animation:none")+'">'
       +'<div class="tile" data-open="'+p.id+'" style="background:'+b.bg+'"><span class="wm" aria-hidden="true">'+b.label.charAt(0)+"</span>"+badgeHtml(p)
+      +(p.available&&RIBBONS[p.id]?'<span class="ribbon">'+RIBBONS[p.id]+"</span>":"")
       +'<span class="plate" style="animation-delay:-'+(idx%5)*0.9+'s"><img src="'+b.img+'" alt="شعار '+b.label+'" loading="lazy" decoding="async"></span></div>'
       +'<div class="body"><h3 data-open="'+p.id+'">'+esc(p.name)+"</h3>"+meta
       +'<div class="price-row"><div class="price">'+price+'</div><button type="button" class="details" data-open="'+p.id+'">التفاصيل ←</button></div>'
@@ -688,11 +819,8 @@ function renderCart(){
     +payOpt("ton","💎 TON","تحقق تلقائي من TxID")
     +payOpt("ltc","🪙 LTC","تحقق تلقائي من TxID")
     +payOpt("manual","📱 STC Pay / تحويل","ارفع الإيصال داخل البوت")
-    +'</div><button type="button" class="checkout" id="orderBtn">'
-    +(starsInvoiceLink()?"ادفع بالنجوم هنا ⭐":"إتمام الطلب في البوت 👑")+'</button>'
-    +'<p class="note">'+(starsInvoiceLink()
-      ?"الدفع بالنجوم يتم هنا داخل الميني آب، ويصلك التسليم في محادثة البوت فوراً — دون أي تحويل للدعم. السلة متعددة المنتجات أو الكمية تُكمل في البوت."
-      :"بالضغط على «إتمام الطلب» يُفتح بوت متجر ريز بطلبك جاهزاً: تدفع هناك ويصلك التسليم داخل البوت — دون أي تحويل للدعم.")+'</p>';
+    +'</div><button type="button" class="checkout" id="orderBtn">إتمام الطلب في البوت 👑</button>'
+    +'<p class="note">بالضغط على «إتمام الطلب» يُفتح بوت متجر ريز بطلبك جاهزاً: تدفع هناك ويصلك التسليم داخل البوت — دون أي تحويل للدعم.</p>';
 }
 var prevCount=0;
 function renderNav(){
@@ -784,18 +912,6 @@ function orderStartParam(){
 }
 function checkout(){
   if(!cartCount())return;
-  var link=starsInvoiceLink();
-  if(link&&TG&&TG.openInvoice){
-    /* Stars paid inside the Mini App; bot delivers in its chat. */
-    TG.openInvoice(link,function(status){
-      if(status==="paid"){haptic("success");cart={};renderAll();
-        toast("⭐ تم الدفع بنجاح! يصلك التسليم الآن في محادثة بوت متجر ريز.");}
-      else if(status==="cancelled")toast("أُلغي الدفع، سلتك محفوظة.");
-      else if(status==="pending")toast("⏳ الدفع قيد المعالجة، سيصلك التسليم في البوت عند التأكيد.");
-      else toast("⚠️ لم يكتمل الدفع (قد يكون المخزون نفد)، جرّب من البوت أو لاحقاً.");
-    });
-    return;
-  }
   haptic("success");
   toast("يُفتح البوت الآن بطلبك جاهزاً 👑 أكمل الدفع هناك ويصلك التسليم داخل البوت.");
   var url="https://t.me/"+BOT+"?start="+orderStartParam();
@@ -803,7 +919,19 @@ function checkout(){
   window.open(url,"_blank");
 }
 
-$("search").addEventListener("input",function(e){query=e.target.value;renderGrid()});
+$("search").addEventListener("input",function(e){
+  query=e.target.value;$("searchClear").hidden=!query;renderGrid();
+});
+$("searchClear").onclick=function(){
+  query="";$("search").value="";$("searchClear").hidden=true;haptic("light");renderGrid();$("search").focus();
+};
+$("availToggle").onclick=function(){
+  onlyAvail=!onlyAvail;this.setAttribute("aria-pressed",onlyAvail);
+  gridAnimated=false;haptic("light");renderGrid();
+};
+$("sortSel").addEventListener("change",function(e){
+  sortMode=e.target.value;gridAnimated=false;haptic("light");renderGrid();
+});
 $("navStore").onclick=function(){showView("store")};
 $("navCart").onclick=function(){showView("cart")};
 $("cartBar").onclick=function(){showView("cart")};
@@ -857,13 +985,33 @@ document.addEventListener("click",function(e){
       }
     });
   }
-  var els=document.querySelectorAll(".step,.pay-chips");
+  var els=document.querySelectorAll(".step,.pay-chips,.stat,.faq details,.seal");
   if("IntersectionObserver" in window&&!reduced){
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
     },{threshold:.12});
     els.forEach(function(el,i){el.classList.add("reveal");el.style.transitionDelay=((i%3)*90)+"ms";io.observe(el)});
   }
+})();
+
+/* live support status (Asia/Riyadh) + real available count */
+(function(){
+  var avail=PRODUCTS.filter(function(p){return p.available}).length;
+  var el=$("statAvail");if(el)el.textContent=avail;
+  function tick(){
+    try{
+      var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).split(":");
+      var mins=(+parts[0]%24)*60+(+parts[1]);
+      var open=(mins>=17*60&&mins<18*60)||mins>=21*60+30||mins<30;
+      var chip=$("liveChip"),txt=$("liveText");
+      if(!chip||!txt)return;
+      chip.classList.toggle("away",!open);
+      txt.textContent=open
+        ?"الدعم متواجد الآن · حتى "+(mins>=17*60&&mins<18*60?"6 مساءً":"12:30 ص")
+        :"الدعم: 5–6 مساءً · 9:30م–12:30ص";
+    }catch(e){}
+  }
+  tick();setInterval(tick,60000);
 })();
 
 renderAll();
